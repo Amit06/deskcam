@@ -46,7 +46,7 @@ def start():
     if sys.platform == "win32":
         flags = subprocess.DETACHED_PROCESS | subprocess.CREATE_NEW_PROCESS_GROUP
     subprocess.Popen([exe, "-m", "deskcam.server"], creationflags=flags,
-                     stdin=subprocess.DEVNULL, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                     stdin=subprocess.DEVNULL)  # pythonw has no stdout: the server logs to its file
     for _ in range(60):  # wait up to ~15 s for the server
         time.sleep(0.25)
         if running():

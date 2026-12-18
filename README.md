@@ -47,6 +47,9 @@ Captures, settings, the face model and the trace log live in `~/DeskCam`
      Manager (`deskcam-wifi`), never in a file or log.
 3. About 5–20 seconds later the camera is live in DeskCam at up to 1080p30.
 
+If the camera was just switched on and DeskCam says it "isn't responding", let DJI Mimo connect
+to it once, close Mimo, and try again (details in [docs/dji-protocol.md](docs/dji-protocol.md)).
+
 The camera and PC must be on the same network, and Windows Firewall must let ffmpeg accept
 connections on private networks. The camera streams by itself once started; the Bluetooth link is only for control.
 

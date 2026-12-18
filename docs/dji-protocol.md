@@ -75,7 +75,26 @@ video ever arrives.** Staying connected until video arrives (DeskCam waits up to
 Once streaming, the camera itself is the RTMP client (its Wi-Fi MAC connects to the server);
 Bluetooth can be dropped and the stream continues.
 
+## Wake-up after a cold power-on
+
+After the camera is switched on from fully off, the Action 2 still answers PAIR (`00 01`), but its
+camera core can stay silent: no reply to STOP/PREPARE and no 0x03EE80 status events. Letting DJI
+Mimo connect once (then closing Mimo) wakes it, and the full sequence works again. The message Mimo
+sends to wake it hasn't been identified yet; a Bluetooth HCI snoop log from Mimo would reveal it.
+DeskCam reports this case with a hint instead of a bare timeout.
+
+## Why other remotes fail on the Action 2
+
+Two differences from newer cameras, both visible in the replies above:
+
+1. The **WIFI reply is a single byte `00`**. Code that requires `00 00` (as Moblin's does) treats a
+   successful join as a failure and stops before START.
+2. **Disconnecting right after START** aborts the stream setup (see above).
+
 ## Other findings
+
+- After "reset device connection" on the camera, its Bluetooth name suffix can change
+  (`DJIAction-XXXXXX`); match on the prefix or the address, not the full name.
 
 - **USB webcam mode** shows up as "UVC Camera" with 1280×720 and 1920×1080 at 30 fps only
   (MJPEG/H.264). OpenCV's DirectShow and MSMF backends only negotiate 720p; ffmpeg's dshow input gets 1080p.

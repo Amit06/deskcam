@@ -29,8 +29,13 @@ PORT = int(os.environ.get("DESKCAM_PORT", CFG["server"]["port"]))
 ensure()  # data folder: ~/DeskCam, or DESKCAM_HOME
 
 # Under pythonw (tray mode) there is no console: send stray output to the log file.
-if sys.stdout is None or sys.stderr is None:
+_TO_LOG_FILE = sys.stdout is None or sys.stderr is None
+if _TO_LOG_FILE:
     sys.stdout = sys.stderr = open(LOG_PATH, "a", buffering=1, encoding="utf-8")
+else:
+    for _s in (sys.stdout, sys.stderr):  # a cp1252 console or pipe must not crash on ✓ and …
+        if hasattr(_s, "reconfigure"):
+            _s.reconfigure(encoding="utf-8", errors="replace")
 
 _last_log = None
 
@@ -44,8 +49,11 @@ def log(msg, dedupe=False):
     line = f"{time.strftime('%Y-%m-%d %H:%M:%S')}  {msg}"
     with open(LOG_PATH, "a", encoding="utf-8") as f:
         f.write(line + "\n")
-    if not getattr(sys.stdout, "name", "").endswith("deskcam.log"):
-        print(line, flush=True)
+    if not _TO_LOG_FILE:
+        try:
+            print(line, flush=True)
+        except (OSError, ValueError):  # console gone; the log file already has the line
+            pass
 
 app = Flask(__name__, static_folder=None)
 import logging  # noqa: E402

@@ -202,6 +202,9 @@ class DjiCamera:
         await self.send(msg, payload, secret=secret)
         r = await self.wait(msg[1], timeout=timeout)
         if r is None:
+            if self.last_status is None:  # camera core silent: seen after a cold power-on
+                raise DjiError(f"no reply to {NAMES.get(msg[1])}: the camera isn't responding. "
+                               "Connect DJI Mimo to it once, close Mimo, then try again")
             raise DjiError(f"no reply to {NAMES.get(msg[1])}")
         return r[2]
 
