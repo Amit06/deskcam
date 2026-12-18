@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "deskcam"
+version = "0.1.0"
+description = "Sharp desk camera for people and AI assistants, with phone-free Wi-Fi streaming from DJI Osmo Action cameras over Bluetooth"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+requires-python = ">=3.10"
+authors = [{ name = "Amit" }]
+keywords = ["webcam", "dji", "osmo-action", "bluetooth", "ble", "rtmp", "document-capture", "face-blur"]
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Operating System :: Microsoft :: Windows",
+    "Topic :: Multimedia :: Video :: Capture",
+]
+dependencies = [
+    "flask>=3.0",
+    "opencv-python>=4.8",
+    "numpy>=1.24",
+    "pillow>=10.0",
+    "pystray>=0.19",
+    "bleak>=0.22",
+    "keyring>=24.0",
+]
+
+[project.scripts]
+deskcam = "deskcam.control:main"
+
+[project.urls]
+Homepage = "https://github.com/Amit06/deskcam"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+deskcam = ["static/*.html"]

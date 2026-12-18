@@ -1,0 +1,18 @@
+# personal data (lives in ~/DeskCam, but never commit it if it lands here)
+settings.json
+captures/
+models/
+*.log
+*.lnk
+shortcuts/
+tools/*.txt
+tools/*.bin
+*.jpg
+*.png
+*.onnx
+# python
+__pycache__/
+*.egg-info/
+build/
+dist/
+.venv/
