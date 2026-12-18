@@ -16,3 +16,6 @@ __pycache__/
 build/
 dist/
 .venv/
+
+# local drafts of upstream reports
+upstream-drafts/
