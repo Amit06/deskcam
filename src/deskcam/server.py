@@ -28,8 +28,8 @@ WIDTH, HEIGHT, FPS = CFG["usb_camera"]["width"], CFG["usb_camera"]["height"], CF
 PORT = int(os.environ.get("DESKCAM_PORT", CFG["server"]["port"]))
 ensure()  # data folder: ~/DeskCam, or DESKCAM_HOME
 
-# Under pythonw (tray mode) there is no console: send stray output to the log file.
-_TO_LOG_FILE = sys.stdout is None or sys.stderr is None
+# Without a real console (pythonw, or started in the background) send all output to the log file.
+_TO_LOG_FILE = sys.stdout is None or sys.stderr is None or not sys.stdout.isatty()
 if _TO_LOG_FILE:
     sys.stdout = sys.stderr = open(LOG_PATH, "a", buffering=1, encoding="utf-8")
 else:
